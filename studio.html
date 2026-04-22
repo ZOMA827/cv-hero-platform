@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Hero Engine | الاستوديو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Roboto:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../src/css/studio-style.css">
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <header class="no-print bg-slate-900 p-4 shadow-md flex justify-between items-center shrink-0 z-50">
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <div>
+                    <h1 class="text-xl font-black tracking-widest text-white">CV HERO</h1>
+                    <p data-i18n="studio_mode" class="text-[10px] text-blue-400 tracking-widest uppercase">Studio Mode</p>
+                </div>
+            </div>
+            
+            <button onclick="window.location.href='store.html'" class="text-slate-300 hover:text-white transition-colors hidden md:flex items-center gap-2 text-sm font-bold bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 hover:bg-slate-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span data-i18n="btn_back">المتجر</span>
+            </button>
+        </div>
+        
+        <div class="flex gap-3 items-center">
+            <button onclick="toggleMobilePreview()" class="lg:hidden bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded font-bold transition-all flex gap-2 items-center text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                <span data-i18n="btn_preview">معاينة</span>
+            </button>
+
+            <select id="language-selector" class="hidden md:block bg-slate-800 text-white border border-slate-600 rounded px-3 py-2 outline-none focus:border-blue-500 text-sm font-bold">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+            </select>
+            
+            <button onclick="window.print()" data-i18n="btn_export" class="bg-blue-600 hover:bg-blue-500 text-white px-4 md:px-6 py-2 rounded font-bold transition-all flex gap-2 items-center text-sm md:text-base">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span class="hidden md:inline">تصدير PDF</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex flex-1 h-full overflow-hidden relative">
+        
+        <aside class="w-full lg:w-1/3 overflow-y-auto p-4 bg-slate-50 border-e border-slate-200 no-print flex flex-col gap-2 pb-20">
+            <div id="suggestions-container" class="hidden flex-col gap-2 mb-4 p-4 bg-indigo-50 rounded-lg shadow-sm border border-indigo-200">
+                <div class="text-xs font-bold text-indigo-800 flex items-center gap-1 mb-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> 
+                    <span data-i18n="ai_suggestions">اقتراحات الذكاء الاصطناعي:</span>
+                </div>
+                <div id="ai-buttons" class="flex flex-wrap gap-2"></div>
+            </div>
+            
+            <div id="editor-sections"></div>
+        </aside>
+
+        <main id="preview-main" class="hidden lg:flex w-full lg:w-2/3 overflow-y-auto bg-slate-300 p-4 md:p-8 justify-center pb-20 relative">
+            
+            <button onclick="toggleMobilePreview()" class="close-preview-btn hidden lg:hidden absolute top-4 right-4 bg-red-500 text-white p-2 rounded-full shadow-lg z-[101]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="cv-preview" class="a4-page relative">
+                <div class="header-box pb-5 mb-5 relative">
+                    <img id="view-photo" src="" class="hidden w-28 h-28 object-cover rounded-full mx-auto mb-4 border-4 border-slate-100 shadow-md">
+                    <h1 id="view-name" class="text-4xl uppercase tracking-wide mb-1"></h1>
+                    <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-700 mt-3">
+                        <span id="view-phone"></span><span id="view-email" class="lowercase"></span><span id="view-location"></span><span id="view-nationality"></span><span id="view-dob"></span>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 mt-2 text-accent font-bold text-xs tracking-wider">
+                        <span id="view-linkedin"></span><span id="view-github"></span><span id="view-portfolio"></span>
+                    </div>
+                </div>
+
+                <div class="grid gap-6">
+                    <div id="sec-summary" class="cv-section"><h2 data-i18n="s_summary" class="text-lg pb-1 mb-2">الملخص المهني</h2><p id="view-summary" class="text-justify text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-education" class="cv-section"><h2 data-i18n="s_edu" class="text-lg pb-1 mb-2">التعليم</h2><p id="view-education" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-work" class="cv-section"><h2 data-i18n="s_work" class="text-lg pb-1 mb-2">الخبرة المهنية</h2><p id="view-work" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-skills" class="cv-section"><h2 data-i18n="s_skills" class="text-lg pb-1 mb-2">المهارات</h2><div class="text-sm font-medium text-slate-700"><strong data-i18n="s_tech_skills" class="text-slate-900">تقنية: </strong> <span id="view-skills_tech"></span><br><strong data-i18n="s_soft_skills" class="text-slate-900 mt-1 inline-block">ناعمة: </strong> <span id="view-skills_soft"></span></div></div>
+                    <div id="sec-projects" class="cv-section"><h2 data-i18n="s_proj" class="text-lg pb-1 mb-2">المشاريع</h2><p id="view-projects" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-certs" class="cv-section"><h2 data-i18n="s_certs" class="text-lg pb-1 mb-2">الشهادات</h2><p id="view-certs" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-langs" class="cv-section"><h2 data-i18n="s_langs" class="text-lg pb-1 mb-2">اللغات</h2><p id="view-langs" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-intern" class="cv-section"><h2 data-i18n="s_intern" class="text-lg pb-1 mb-2">التدريب المهني</h2><p id="view-intern" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-achieve" class="cv-section"><h2 data-i18n="s_achieve" class="text-lg pb-1 mb-2">الإنجازات والجوائز</h2><p id="view-achieve" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-volun" class="cv-section"><h2 data-i18n="s_volun" class="text-lg pb-1 mb-2">العمل التطوعي</h2><p id="view-volun" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-hobbies" class="cv-section"><h2 data-i18n="s_hobbies" class="text-lg pb-1 mb-2">الهوايات والاهتمامات</h2><p id="view-hobbies" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-digital" class="cv-section"><h2 data-i18n="s_digital" class="text-lg pb-1 mb-2">المهارات الرقمية</h2><p id="view-digital" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-refs" class="cv-section"><h2 data-i18n="s_refs" class="text-lg pb-1 mb-2">المراجع</h2><p id="view-refs" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-pubs" class="cv-section"><h2 data-i18n="s_pubs" class="text-lg pb-1 mb-2">المنشورات العلمية</h2><p id="view-pubs" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                    <div id="sec-conf" class="cv-section"><h2 data-i18n="s_conf" class="text-lg pb-1 mb-2">المؤتمرات</h2><p id="view-conf" class="text-sm leading-relaxed font-medium text-slate-700 whitespace-pre-line"></p></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../src/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+/* =========================================
+   CV Hero Studio Styles - PRO Version (6 Themes + Compact Layout)
+========================================= */
+
+:root { --cv-font: 'Cairo', sans-serif; }
+[dir="ltr"] { --cv-font: 'Roboto', sans-serif; }
+
+body { font-family: var(--cv-font); background-color: #f1f5f9; color: #1e293b; }
+
+/* --- A4 Page Styling --- */
+.a4-page { width: 210mm; min-height: 297mm; padding: 15mm; margin: 10mm auto; background: white; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); font-family: var(--cv-font); transition: all 0.3s ease; }
+
+/* =========================================
+   تحسين المساحات (Compact Layout) - لكي ترفد الورقة معلومات أكثر
+========================================= */
+#cv-preview { font-size: 0.85rem; }
+#cv-preview .gap-6 { gap: 0.85rem !important; } /* تقليل الفراغ بين الأقسام */
+#cv-preview .mb-5 { margin-bottom: 1rem !important; }
+#cv-preview .pb-5 { padding-bottom: 0.75rem !important; }
+#cv-preview h1 { font-size: 2rem !important; margin-bottom: 0.25rem !important; }
+#cv-preview h2 { font-size: 1.05rem !important; margin-bottom: 0.25rem !important; padding-bottom: 2px !important; }
+#cv-preview p, #cv-preview .text-sm { font-size: 0.8rem !important; line-height: 1.5 !important; }
+#cv-preview .skill-tag { font-size: 0.65rem !important; padding: 2px 6px !important; margin: 2px !important; }
+.cv-section { margin-bottom: 10px !important; }
+#view-photo { width: 5.5rem; height: 5.5rem; margin-bottom: 0.5rem; }
+
+/* =========================================
+   نظام الثيمات (Themes System)
+========================================= */
+/* 1. العصري (Modern) */
+.theme-modern h2 { color: #2563eb; border-bottom: 2px solid #e2e8f0; }
+.theme-modern .text-accent { color: #2563eb; }
+.theme-modern .skill-tag { background-color: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 4px; }
+.theme-modern .header-box { border-bottom: 2px solid #1e293b; text-align: center; }
+
+/* 2. الكلاسيكي (Classic) */
+.theme-classic { font-family: 'PT Serif', 'Times New Roman', serif; color: #000; }
+.theme-classic h1 { font-weight: bold; margin-bottom: 10px; }
+.theme-classic .header-box { border-bottom: 3px double #000; text-align: right; padding-bottom: 10px;}
+[dir="ltr"] .theme-classic .header-box { text-align: left; }
+.theme-classic h2 { color: #000; border-bottom: 1px solid #000; text-transform: uppercase; font-weight: bold; }
+.theme-classic .text-accent { color: #333; }
+.theme-classic .skill-tag { background-color: transparent; border: 1px solid #333; color: #000; border-radius: 0; }
+
+/* 3. الإبداعي (Creative) */
+.theme-creative { border-right: 15px solid #8b5cf6; }
+[dir="ltr"] .theme-creative { border-right: none; border-left: 15px solid #8b5cf6; }
+.theme-creative h1 { color: #8b5cf6; font-weight: 900; letter-spacing: 1px; }
+.theme-creative h2 { color: #6d28d9; border-bottom: 2px dashed #e9d5ff; display: inline-block; }
+.theme-creative .header-box { text-align: center; background: #fbfbfe; padding: 15px; border-radius: 10px; border: 1px solid #ede9fe; }
+.theme-creative .text-accent { color: #8b5cf6; }
+.theme-creative .skill-tag { background-color: #f3e8ff; border: 1px solid #d8b4fe; color: #6b21a8; border-radius: 9999px; }
+
+/* 4. البسيط (Minimalist) */
+.theme-minimal { color: #334155; }
+.theme-minimal h1 { font-weight: 300; letter-spacing: 2px; color: #0f172a; }
+.theme-minimal h2 { color: #475569; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #f1f5f9; margin-bottom: 8px; }
+.theme-minimal .header-box { text-align: right; border-bottom: 1px solid #f1f5f9; }
+[dir="ltr"] .theme-minimal .header-box { text-align: left; }
+.theme-minimal .text-accent { color: #64748b; }
+.theme-minimal .skill-tag { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; border-radius: 2px; }
+
+/* 5. الأنيق (Elegant) */
+.theme-elegant { border-top: 15px solid #1e293b; border-bottom: 5px solid #d4af37; }
+.theme-elegant h1 { color: #1e293b; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
+.theme-elegant h2 { color: #d4af37; border-bottom: 1px solid #d4af37; font-weight: bold; text-transform: uppercase; }
+.theme-elegant .header-box { text-align: center; border-bottom: 1px solid #e2e8f0; }
+.theme-elegant .text-accent { color: #d4af37; }
+.theme-elegant .skill-tag { background: transparent; border: 1px solid #d4af37; color: #1e293b; border-radius: 0; }
+
+/* 6. التقني (Tech Dark Mode) */
+.theme-tech { background-color: #0f172a !important; color: #e2e8f0; border-left: 5px solid #10b981; }
+[dir="rtl"] .theme-tech { border-left: none; border-right: 5px solid #10b981; }
+.theme-tech h1 { color: #10b981 !important; font-family: monospace, sans-serif; font-weight: bold; }
+.theme-tech h2 { color: #38bdf8 !important; border-bottom: 1px dashed #334155; font-family: monospace, sans-serif; }
+.theme-tech .header-box { border-bottom: 1px dashed #334155; text-align: right; }
+[dir="ltr"] .theme-tech .header-box { text-align: left; }
+.theme-tech p, .theme-tech span { color: #cbd5e1 !important; }
+.theme-tech strong, .theme-tech .text-slate-900 { color: #f8fafc !important; }
+.theme-tech .text-accent { color: #10b981 !important; }
+.theme-tech .skill-tag { background: rgba(16, 185, 129, 0.1) !important; border: 1px solid #10b981 !important; color: #10b981 !important; border-radius: 4px; font-family: monospace; }
+
+/* --- Mobile Preview Modal --- */
+.mobile-preview-active { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(5px); display: flex !important; align-items: flex-start; padding: 1rem; overflow-y: auto; }
+.mobile-preview-active .a4-page { margin: 0 auto; width: 100%; max-width: 210mm; }
+
+/* =========================================
+   إصلاح الطباعة النهائي (Ultimate Print Fix)
+========================================= */
+@media print {
+    header, aside, .close-preview-btn, .no-print, button { display: none !important; }
+    html, body, #html-root, #preview-main, body > div {
+        height: auto !important; min-height: auto !important; width: auto !important;
+        overflow: visible !important; display: block !important; background: white !important;
+        margin: 0 !important; padding: 0 !important; position: static !important;
+    }
+    .a4-page { 
+        margin: 0 !important; padding: 10mm 15mm !important; box-shadow: none !important; 
+        border: none !important; width: 100% !important; max-width: 100% !important; position: static !important;
+    }
+    .cv-section { page-break-inside: avoid; break-inside: avoid; margin-bottom: 15px !important; }
+    h1, h2, h3 { page-break-after: avoid; }
+    * { -webkit-print-color-adjust: exact !important; color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+
+.input-style { @apply w-full bg-white border border-slate-300 rounded-md p-2 text-slate-900 font-medium text-sm focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-all placeholder:text-slate-400; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] summary ~ * { animation: slideDown 0.3s ease-in-out; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.cv-section { display: none; }
+.cv-section.active { display: block; }
+/* إصلاح خروج الكلمات الطويلة أو الروابط عن الورقة */
+#cv-preview p, 
+#cv-preview span, 
+#cv-preview h1, 
+#cv-preview h2, 
+#cv-preview div {
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}

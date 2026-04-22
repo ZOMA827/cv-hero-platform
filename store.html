@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="store-html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Hero | متجر القوالب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
+        
+        .theme-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .theme-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        
+        /* ألوان وهمية للمعاينة (6 ثيمات) */
+        .preview-modern { background: linear-gradient(to bottom right, #ffffff, #f1f5f9); border-top: 8px solid #2563eb; }
+        .preview-classic { background: #ffffff; border: 1px solid #cbd5e1; border-left: 8px solid #334155; font-family: serif; }
+        .preview-creative { background: #ffffff; border-right: 40px solid #8b5cf6; }
+        .preview-minimal { background: #ffffff; border: 1px solid #f1f5f9; }
+        .preview-elegant { background: #ffffff; border-top: 15px solid #1e293b; border-bottom: 5px solid #d4af37; }
+        .preview-tech { background: #0f172a; border-left: 5px solid #10b981; } /* Dark mode / Tech preview */
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🦸‍♂️</span>
+                <h1 class="text-xl font-black tracking-widest text-slate-900">CV HERO <span class="text-blue-600">STORE</span></h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="welcome-msg" class="text-sm font-semibold text-slate-500">مرحباً بك في منصتك</span>
+                <button onclick="logout()" id="logout-btn" class="text-sm text-red-500 hover:text-red-700 font-bold transition-colors">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <div class="text-center mb-12">
+            <h2 id="store-title" class="text-3xl font-black text-slate-900 mb-4">اختر قالب سيرتك الذاتية</h2>
+            <p id="store-subtitle" class="text-lg text-slate-500 max-w-2xl mx-auto">بياناتك محفوظة بأمان! يمكنك اختيار قالب جديد وسيقوم الاستوديو بتطبيقه فوراً دون فقدان معلوماتك السابقة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white rounded-2xl p-4 shadow-md theme-card border border-slate-100 cursor-pointer group" onclick="selectTheme('modern')">
+                <div class="aspect-[1/1.4] rounded-xl mb-4 p-4 preview-modern relative overflow-hidden flex flex-col">
+                    <div class="w-1/2 h-6 bg-slate-800 rounded mb-4"></div><div class="w-1/3 h-3 bg-blue-600 rounded mb-8"></div>
+                    <div class="w-full h-2 bg-slate-200 rounded mb-2"></div><div class="w-5/6 h-2 bg-slate-200 rounded mb-6"></div>
+                    <div class="absolute inset-0 bg-blue-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                        <span class="use-btn bg-blue-600 text-white px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">استخدام القالب</span>
+                    </div>
+                </div>
+                <h3 class="t-title text-xl font-bold text-slate-900">عصري (Modern)</h3>
+                <p class="t-desc text-sm text-slate-500 mt-1">نظيف وعصري، يعتمد على المساحات البيضاء. مثالي لشركات التكنولوجيا.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-md theme-card border border-slate-100 cursor-pointer group" onclick="selectTheme('classic')">
+                <div class="aspect-[1/1.4] rounded-xl mb-4 p-4 preview-classic relative overflow-hidden flex flex-col items-center text-center">
+                    <div class="w-1/2 h-6 bg-slate-900 rounded mb-2"></div><div class="w-1/3 h-2 bg-slate-500 rounded mb-6"></div>
+                    <div class="w-full border-t-2 border-slate-900 mb-4"></div><div class="w-full h-2 bg-slate-200 rounded mb-2"></div>
+                    <div class="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                        <span class="use-btn bg-slate-800 text-white px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">استخدام القالب</span>
+                    </div>
+                </div>
+                <h3 class="t-title text-xl font-bold text-slate-900">كلاسيكي (Classic)</h3>
+                <p class="t-desc text-sm text-slate-500 mt-1">رسمي وجاد، يعتمد على الخطوط الواضحة. مثالي للمحاماة والقطاع الحكومي.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-md theme-card border border-slate-100 cursor-pointer group" onclick="selectTheme('creative')">
+                <div class="aspect-[1/1.4] rounded-xl mb-4 preview-creative relative overflow-hidden flex">
+                    <div class="w-full p-4"><div class="w-2/3 h-6 bg-slate-800 rounded mb-4"></div><div class="w-full h-2 bg-slate-200 rounded mb-2"></div></div>
+                    <div class="absolute inset-0 bg-purple-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                        <span class="use-btn bg-purple-600 text-white px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">استخدام القالب</span>
+                    </div>
+                </div>
+                <h3 class="t-title text-xl font-bold text-slate-900">إبداعي (Creative)</h3>
+                <p class="t-desc text-sm text-slate-500 mt-1">هوية ملونة وجذابة. مثالي للمصممين، المسوقين، وأصحاب المهن الإبداعية.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-md theme-card border border-slate-100 cursor-pointer group" onclick="selectTheme('minimal')">
+                <div class="aspect-[1/1.4] rounded-xl mb-4 p-4 preview-minimal relative overflow-hidden flex flex-col">
+                    <div class="w-1/3 h-5 bg-slate-400 rounded mb-8"></div>
+                    <div class="w-full h-1 bg-slate-100 rounded mb-2"></div><div class="w-3/4 h-1 bg-slate-100 rounded mb-6"></div>
+                    <div class="absolute inset-0 bg-slate-400/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                        <span class="use-btn bg-slate-500 text-white px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">استخدام القالب</span>
+                    </div>
+                </div>
+                <h3 class="t-title text-xl font-bold text-slate-900">بسيط (Minimalist)</h3>
+                <p class="t-desc text-sm text-slate-500 mt-1">هادئ ومريح للعين، يركز على المحتوى بدون أي تشتيت بصري.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-md theme-card border border-slate-100 cursor-pointer group" onclick="selectTheme('elegant')">
+                <div class="aspect-[1/1.4] rounded-xl mb-4 preview-elegant relative overflow-hidden flex flex-col p-4">
+                    <div class="w-1/2 h-6 bg-slate-800 rounded mb-4 mx-auto"></div>
+                    <div class="w-full h-2 bg-yellow-600/20 rounded mb-2"></div>
+                    <div class="absolute inset-0 bg-yellow-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                        <span class="use-btn bg-yellow-600 text-white px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">استخدام القالب</span>
+                    </div>
+                </div>
+                <h3 class="t-title text-xl font-bold text-slate-900">أنيق (Elegant)</h3>
+                <p class="t-desc text-sm text-slate-500 mt-1">هوية فاخرة بلمسات ذهبية/داكنة، مخصص للمناصب الإدارية والقيادية.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-md theme-card border border-slate-100 cursor-pointer group" onclick="selectTheme('tech')">
+                <div class="aspect-[1/1.4] rounded-xl mb-4 p-4 preview-tech relative overflow-hidden flex flex-col">
+                    <div class="w-1/2 h-4 bg-emerald-500 rounded mb-4"></div>
+                    <div class="w-full h-2 bg-slate-700 rounded mb-2"></div>
+                    <div class="w-5/6 h-2 bg-slate-700 rounded mb-6"></div>
+                    <div class="absolute inset-0 bg-emerald-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                        <span class="use-btn bg-emerald-500 text-white px-6 py-2 rounded-full font-bold shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">استخدام القالب</span>
+                    </div>
+                </div>
+                <h3 class="t-title text-xl font-bold text-slate-900">تقني (Tech)</h3>
+                <p class="t-desc text-sm text-slate-500 mt-1">تصميم داكن يشبه الشفرات البرمجية، الأفضل للمبرمجين ومهندسي البيانات.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // نظام الترجمة الخاص بالمتجر
+        const storeDict = {
+            ar: { dir: "rtl", welcome: "مرحباً بك في منصتك", logout: "تسجيل الخروج", title: "اختر قالب سيرتك الذاتية", sub: "بياناتك محفوظة بأمان! يمكنك اختيار قالب جديد وسيقوم الاستوديو بتطبيقه فوراً دون فقدان معلوماتك السابقة.", use: "استخدام القالب",
+                  t1: "عصري (Modern)", d1: "نظيف وعصري، يعتمد على المساحات البيضاء. مثالي لشركات التكنولوجيا.", t2: "كلاسيكي (Classic)", d2: "رسمي وجاد، يعتمد على الخطوط الواضحة. مثالي للمحاماة والقطاع الحكومي.", t3: "إبداعي (Creative)", d3: "هوية ملونة وجذابة. مثالي للمصممين، المسوقين، وأصحاب المهن الإبداعية.", t4: "بسيط (Minimalist)", d4: "هادئ ومريح للعين، يركز على المحتوى بدون أي تشتيت بصري.", t5: "أنيق (Elegant)", d5: "هوية فاخرة بلمسات ذهبية/داكنة، مخصص للمناصب الإدارية والقيادية.", t6: "تقني (Tech)", d6: "تصميم داكن يشبه الشفرات البرمجية، الأفضل للمبرمجين ومهندسي البيانات."
+            },
+            en: { dir: "ltr", welcome: "Welcome back", logout: "Logout", title: "Choose your CV template", sub: "Your data is safely stored! Choose a new theme and the Studio will apply it instantly without losing your info.", use: "Use Template",
+                  t1: "Modern", d1: "Clean and modern with whitespace. Perfect for Tech companies.", t2: "Classic", d2: "Formal and serious. Ideal for Law and Government sectors.", t3: "Creative", d3: "Colorful identity. Perfect for designers and creative roles.", t4: "Minimalist", d4: "Calm and easy on the eyes, focusing purely on content.", t5: "Elegant", d5: "Luxurious identity with dark/gold touches for Executive roles.", t6: "Tech", d6: "Code-like structure, best for developers and data engineers."
+            },
+            fr: { dir: "ltr", welcome: "Bienvenue", logout: "Déconnexion", title: "Choisissez votre modèle", sub: "Vos données sont sauvegardées ! Choisissez un thème et le Studio l'appliquera sans perdre vos informations.", use: "Utiliser",
+                  t1: "Moderne", d1: "Propre et moderne. Parfait pour les entreprises Tech.", t2: "Classique", d2: "Formel et sérieux. Idéal pour les secteurs du droit et du gouvernement.", t3: "Créatif", d3: "Identité colorée. Parfait pour les designers et créatifs.", t4: "Minimaliste", d4: "Calme et épuré, se concentrant uniquement sur le contenu.", t5: "Élégant", d5: "Identité luxueuse pour les cadres et postes de direction.", t6: "Tech", d6: "Design sombre type code, idéal pour les développeurs."
+            }
+        };
+
+        // استرجاع لغة الاستوديو المحفوظة
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('cv_hero_lang') || 'ar';
+            const data = storeDict[savedLang];
+            
+            document.getElementById('store-html-root').setAttribute('dir', data.dir);
+            document.getElementById('welcome-msg').innerText = data.welcome;
+            document.getElementById('logout-btn').innerText = data.logout;
+            document.getElementById('store-title').innerText = data.title;
+            document.getElementById('store-subtitle').innerText = data.sub;
+
+            document.querySelectorAll('.use-btn').forEach(btn => btn.innerText = data.use);
+            
+            const titles = document.querySelectorAll('.t-title');
+            const descs = document.querySelectorAll('.t-desc');
+            for(let i=0; i<6; i++) {
+                titles[i].innerText = data[`t${i+1}`];
+                descs[i].innerText = data[`d${i+1}`];
+            }
+        });
+
+        function selectTheme(themeId) {
+            localStorage.setItem('cv_hero_theme', themeId);
+            document.body.style.opacity = '0';
+            setTimeout(() => { window.location.href = 'studio.html'; }, 300);
+        }
+
+        function logout() { window.location.href = 'index.html'; }
+    </script>
+</body>
+</html>

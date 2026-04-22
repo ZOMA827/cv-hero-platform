@@ -1,0 +1,18 @@
+{
+  "skills_suggestions": {
+    "flutter": [
+      "Built cross-platform applications with high performance.",
+      "Integrated Firebase Authentication and Firestore real-time DB.",
+      "Customized complex UI widgets and animations."
+    ],
+    "javascript": [
+      "Developed interactive web elements using ES6+.",
+      "Handled asynchronous API calls and state management.",
+      "Optimized DOM manipulation for better user experience."
+    ],
+    "react": [
+      "Developed single-page applications using React Hooks.",
+      "Managed global state using Redux Toolkit."
+    ]
+  }
+}

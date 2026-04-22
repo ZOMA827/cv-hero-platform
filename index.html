@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Hero | مرحباً بك</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        
+        <div class="auth-form-side">
+            <div class="auth-form-container">
+                
+                <div style="text-align: center; margin-bottom: 2rem; display: block;" class="mobile-logo">
+                    <span style="font-size: 3rem;">🦸‍♂️</span>
+                </div>
+
+                <div id="auth-error" class="error-msg hidden"></div>
+
+                <div id="login-section" class="fade-in">
+                    <h2 class="auth-title">تسجيل الدخول</h2>
+                    <p class="auth-subtitle">مرحباً بعودتك إلى منصة CV Hero</p>
+
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label class="input-label">البريد الإلكتروني</label>
+                            <input type="email" id="login-email" class="custom-input" placeholder="name@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">كلمة المرور</label>
+                            <input type="password" id="login-password" class="custom-input" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary" id="btn-login">تسجيل الدخول</button>
+                    </form>
+
+                    <div class="divider">أو المتابعة بواسطة</div>
+
+                    <button class="btn-google google-auth-btn">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="Google">
+                        Google
+                    </button>
+
+                    <p class="switch-text">
+                        ليس لديك حساب؟ <a href="#" onclick="toggleView('register')">أنشئ حساباً جديداً</a>
+                    </p>
+                </div>
+
+                <div id="register-section" class="hidden fade-in">
+                    <h2 class="auth-title">حساب جديد</h2>
+                    <p class="auth-subtitle">ابدأ بصناعة سيرتك الذاتية الاحترافية الآن</p>
+
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label class="input-label">الاسم الكامل</label>
+                            <input type="text" id="reg-name" class="custom-input" placeholder="أحمد محمد" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">البريد الإلكتروني</label>
+                            <input type="email" id="reg-email" class="custom-input" placeholder="name@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">كلمة المرور</label>
+                            <input type="password" id="reg-password" class="custom-input" placeholder="••••••••" required minlength="6">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">تأكيد كلمة المرور</label>
+                            <input type="password" id="reg-confirm" class="custom-input" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary" id="btn-register">إنشاء الحساب</button>
+                    </form>
+
+                    <div class="divider">أو التسجيل بواسطة</div>
+
+                    <button class="btn-google google-auth-btn">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="Google">
+                        Google
+                    </button>
+
+                    <p class="switch-text">
+                        لديك حساب بالفعل؟ <a href="#" onclick="toggleView('login')">تسجيل الدخول</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="auth-brand-side">
+            <div class="brand-blob blob-1"></div>
+            <div class="brand-blob blob-2"></div>
+            
+            <div class="brand-content">
+                <span style="font-size: 5rem; display: block; margin-bottom: 1rem;">🦸‍♂️</span>
+                <h1 style="font-size: 3.5rem; font-weight: 800; margin: 0; letter-spacing: 2px;">CV HERO</h1>
+                <p style="font-size: 1.25rem; opacity: 0.9; margin-top: 1rem; max-width: 400px;">
+                    المنصة الذكية والأسرع لبناء سيرة ذاتية احترافية تتخطى أنظمة الفرز (ATS).
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleView(view) {
+            const loginSec = document.getElementById('login-section');
+            const regSec = document.getElementById('register-section');
+            const errorBox = document.getElementById('auth-error');
+            
+            errorBox.classList.add('hidden'); // إخفاء الأخطاء عند التبديل
+            
+            if (view === 'register') {
+                loginSec.classList.add('hidden');
+                regSec.classList.remove('hidden');
+            } else {
+                regSec.classList.add('hidden');
+                loginSec.classList.remove('hidden');
+            }
+        }
+
+        function showError(msg) {
+            const errorBox = document.getElementById('auth-error');
+            errorBox.innerText = msg;
+            errorBox.classList.remove('hidden');
+        }
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+        // الـ Config الخاص بك
+        const firebaseConfig = {
+            apiKey: "AIzaSyAvPDqmhp6rWGOlsFKTjmGT7HAscJAQ1Uo",
+            authDomain: "cv-hero-app-7d16d.firebaseapp.com",
+            projectId: "cv-hero-app-7d16d",
+            storageBucket: "cv-hero-app-7d16d.firebasestorage.app",
+            messagingSenderId: "192490359283",
+            appId: "1:192490359283:web:23ccc229426f1434552a86",
+            measurementId: "G-68ZBR7HX22"
+        };
+
+        // تهيئة فايربيس
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // --- 1. تسجيل الدخول العادي ---
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const btn = document.getElementById('btn-login');
+            
+            btn.innerText = "جاري التحقق...";
+            btn.disabled = true;
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // تم تسجيل الدخول بنجاح! ننتقل للاستوديو
+                    window.location.href = "store.html";
+                })
+                .catch((error) => {
+                    btn.innerText = "تسجيل الدخول";
+                    btn.disabled = false;
+                    showError("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+                });
+        });
+
+        // --- 2. إنشاء حساب جديد ---
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPass = document.getElementById('reg-confirm').value;
+            const btn = document.getElementById('btn-register');
+
+            if(password !== confirmPass) {
+                showError("كلمتا المرور غير متطابقتين!");
+                return;
+            }
+
+            btn.innerText = "جاري الإنشاء...";
+            btn.disabled = true;
+
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    window.location.href = "store.html";
+                })
+                .catch((error) => {
+                    btn.innerText = "إنشاء الحساب";
+                    btn.disabled = false;
+                    if(error.code === 'auth/email-already-in-use') {
+                        showError("البريد الإلكتروني مستخدم بالفعل.");
+                    } else if (error.code === 'auth/weak-password') {
+                        showError("كلمة المرور ضعيفة جداً (يجب أن تكون 6 أحرف على الأقل).");
+                    } else {
+                        showError("حدث خطأ أثناء الإنشاء، يرجى المحاولة لاحقاً.");
+                    }
+                });
+        });
+
+        // --- 3. تسجيل الدخول/الإنشاء عبر جوجل ---
+        const googleBtns = document.querySelectorAll('.google-auth-btn');
+        googleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                signInWithPopup(auth, googleProvider)
+                    .then((result) => {
+                        window.location.href = "store.html";
+                    }).catch((error) => {
+                        showError("تم إلغاء أو فشل تسجيل الدخول عبر Google.");
+                    });
+            });
+        });
+    </script>
+</body>
+</html>
